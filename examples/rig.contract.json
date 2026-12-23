@@ -1,0 +1,22 @@
+{
+  "schema_version":1,
+  "brief":"Illustrative in-place character idle; adapt actual names, frames and tolerances.",
+  "meters_per_unit":1,
+  "objects":["Body"],
+  "motion":{"start":1,"end":25,"step":1,"tracks":{
+    "left_sole":{"object":"Rig","bone":"foot.L","endpoint":"tail","contact":[1,25],"floor_m":0},
+    "head":{"object":"Rig","bone":"head","endpoint":"head"}
+  }},
+  "gates":[
+    {"metric":"objects.Body.unweighted_vertices","max":0},
+    {"metric":"objects.Body.max_weight_sum_error","max":0.0001},
+    {"metric":"objects.Body.max_influences","min":1,"max":4},
+    {"metric":"motion.left_sole.samples","min":25},
+    {"metric":"motion.left_sole.contact_drift_m","max":0.005},
+    {"metric":"motion.left_sole.penetration_m","max":0.002},
+    {"metric":"motion.head.loop_position_error_m","max":0.005},
+    {"metric":"motion.head.loop_rotation_error_deg","max":2},
+    {"metric":"motion.head.loop_velocity_error_m_s","max":0.1}
+  ],
+  "visual_checks":["Inspect rerendered extreme poses and cloth collisions","Fresh import and actual loop playback"]
+}

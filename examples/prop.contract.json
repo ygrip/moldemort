@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "brief": "Three-part 0.265 m tall stylized lantern; separate solids with matched axes.",
+  "meters_per_unit": 1,
+  "objects": ["body", "base", "cap"],
+  "degenerate_area_m2": 1e-12,
+  "gates": [
+    {"metric":"objects.body.width_m","min":0.239,"max":0.241},
+    {"metric":"objects.body.height_m","min":0.219,"max":0.221},
+    {"metric":"objects.base.min_z_m","min":-0.0001,"max":0.0001},
+    {"metric":"objects.cap.height_m","min":0.024,"max":0.026},
+    {"metric":"objects.body.triangles","min":1,"max":5000}
+  ],
+  "visual_checks": ["Three orthographic views and fixed three-quarter view","Check all parts, surface seams, color roles and fit"]
+}

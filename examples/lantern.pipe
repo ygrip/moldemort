@@ -1,0 +1,7 @@
+# Original three-part clay lantern blockout. Z up; metre units.
+body = cyl(0.12, 0.22, segs=64, z0=0.02) | bevel(rim, 0.008, segs=4) | mat("ceramic", color="#d88f50", roughness=0.6)
+base = cyl(0.13, 0.02, segs=64, z0=0) | bevel(rim, 0.003, segs=3) | mat("walnut")
+cap = cyl(0.095, 0.025, segs=64, z0=0.24) | bevel(rim, 0.004, segs=3) | mat("brass", roughness=0.35)
+camera((0.9,-1.1,0.7),(0,0,0.13),fov=30)
+light("area", at=(-0.7,-0.5,0.8), look=(0,0,0.13), power=25, size=0.7)
+render(size=(480,480), spp=8)

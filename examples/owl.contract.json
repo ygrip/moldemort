@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "brief": "Original owl blockout, one second in-place hover wing loop; not a finished mascot.",
+  "meters_per_unit": 1,
+  "objects": [
+    "body",
+    "head",
+    "eyes",
+    "pupils",
+    "wing_l",
+    "wing_r",
+    "beak"
+  ],
+  "motion": {
+    "start": 0,
+    "end": 24,
+    "step": 1,
+    "tracks": {
+      "left_wing": {
+        "object": "skeleton",
+        "bone": "wing_l",
+        "endpoint": "tail"
+      },
+      "right_wing": {
+        "object": "skeleton",
+        "bone": "wing_r",
+        "endpoint": "tail"
+      }
+    }
+  },
+  "gates": [
+    {
+      "metric": "objects.body.unweighted_vertices",
+      "max": 0
+    },
+    {
+      "metric": "objects.wing_l.unweighted_vertices",
+      "max": 0
+    },
+    {
+      "metric": "objects.wing_r.unweighted_vertices",
+      "max": 0
+    },
+    {
+      "metric": "objects.wing_l.max_weight_sum_error",
+      "max": 0.0001
+    },
+    {
+      "metric": "objects.wing_r.max_weight_sum_error",
+      "max": 0.0001
+    },
+    {
+      "metric": "objects.wing_l.max_influences",
+      "min": 1,
+      "max": 4
+    },
+    {
+      "metric": "objects.wing_r.max_influences",
+      "min": 1,
+      "max": 4
+    },
+    {
+      "metric": "motion.left_wing.samples",
+      "min": 25
+    },
+    {
+      "metric": "motion.left_wing.max_rotation_step_deg",
+      "min": 1,
+      "max": 12
+    },
+    {
+      "metric": "motion.right_wing.max_rotation_step_deg",
+      "min": 1,
+      "max": 12
+    },
+    {
+      "metric": "motion.left_wing.loop_position_error_m",
+      "max": 0.005
+    },
+    {
+      "metric": "motion.left_wing.loop_rotation_error_deg",
+      "max": 1.0
+    },
+    {
+      "metric": "motion.left_wing.loop_velocity_error_m_s",
+      "max": 0.15
+    },
+    {
+      "metric": "motion.right_wing.loop_position_error_m",
+      "max": 0.005
+    },
+    {
+      "metric": "motion.right_wing.loop_rotation_error_deg",
+      "max": 1.0
+    },
+    {
+      "metric": "distances.wing_root_span.m",
+      "min": 0.399,
+      "max": 0.401
+    }
+  ],
+  "visual_checks": [
+    "Check round head and paired eyes in multiple views",
+    "Inspect actual wing overlap with body across clip",
+    "Separate iris pupils intentionally from head; near-contact warning needs comparison to eyes"
+  ],
+  "landmarks": {
+    "left_wing_root": {
+      "object": "skeleton",
+      "bone": "wing_l",
+      "endpoint": "head"
+    },
+    "right_wing_root": {
+      "object": "skeleton",
+      "bone": "wing_r",
+      "endpoint": "head"
+    }
+  },
+  "distances": {
+    "wing_root_span": [
+      "left_wing_root",
+      "right_wing_root"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version":1, "meters_per_unit":1, "objects":["contact_cube"],
+  "motion":{"start":1,"end":25,"step":1,"tracks":{"anchor":{"object":"contact_cube","offset_m":[0,0,-0.05],"contact":[1,25],"floor_m":0}}},
+  "gates":[
+    {"metric":"objects.contact_cube.boundary_edges","max":0},
+    {"metric":"objects.contact_cube.other_nonmanifold_edges","max":0},
+    {"metric":"objects.contact_cube.signed_volume_m3","min":0.00099,"max":0.00101},
+    {"metric":"motion.anchor.samples","min":25},
+    {"metric":"motion.anchor.contact_drift_m","max":0.005},
+    {"metric":"motion.anchor.penetration_m","max":0.002},
+    {"metric":"motion.anchor.loop_position_error_m","max":0.005}
+  ]
+}

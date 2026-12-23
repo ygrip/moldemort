@@ -1,0 +1,19 @@
+# Minimal original owl silhouette: closed solids, initial articulated wings.
+# This is an intentionally simple blockout, not a finished character.
+clips(hover_loop=1.0)
+render(size=(360,360), spp=8, fps=24)
+rig = skeleton([("root",(0,0,0.38),(0,0,0.64),0),
+  ("head",(0,0,0.64),(0,0,0.90),"root"),
+  ("wing_l",(0.20,0,0.60),(0.49,0,0.52),"root")])
+wave = 23*sin(2*pi*t)
+p = pose(rig, wing_l=(0,wave,0), wing_r=(0,-wave,0))
+body = sphere(0.27, segs=32, rings=24) | scale(0.83,0.76,1.05) | move(0,0,0.50) | bind(p,"root") | mat("clay",color="#b7824b",roughness=0.7)
+head = sphere(0.24, segs=32, rings=24) | scale(1,0.82,0.95) | move(0,0,0.79) | bind(p,"head") | mat("clay",color="#d7a85f",roughness=0.7)
+eyes = sphere(0.065,segs=24,rings=16,at=[(0.095,-0.169,0.82),(-0.095,-0.169,0.82)]) | bind(p,"head") | mat("ceramic",color="#f6e6c7")
+pupils = sphere(0.032,segs=24,rings=16,at=[(0.095,-0.217,0.82),(-0.095,-0.217,0.82)]) | bind(p,"head") | mat("gloss",color="#202b30")
+_wing = sphere(1,segs=28,rings=20) | scale(0.165,0.045,0.115) | move(0.35,0,0.56)
+wing_l = _wing | bind(p,"wing_l") | mat("clay",color="#94623c")
+wing_r = _wing | move(-0.70,0,0) | bind(p,"wing_r") | mat("clay",color="#94623c")
+beak = cone(0.05,0.005,0.10,segs=24) | rot(90,0,0) | move(0,-0.2,0.75) | bind(p,"head") | mat("ceramic",color="#e4a545")
+camera((1.8,-2.3,1.6),(0,0,0.60),fov=33)
+light("area",at=(-1,-1,2),look=(0,0,0.65),power=90,size=1)
